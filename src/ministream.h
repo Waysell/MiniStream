@@ -34,4 +34,9 @@ typedef struct {
     int liste_sayisi;
 } Kullanici;
 
+
+Sarki* sarki_olustur(int id, const char* baslik, const char* sanatci, const char* album, int sure);
+CalmaListesi* liste_olustur(int id, const char* isim);
+void liste_temizle(CalmaListesi* liste);
+
 #endif
