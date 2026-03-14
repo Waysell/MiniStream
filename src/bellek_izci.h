@@ -12,7 +12,7 @@ typedef struct {
 
 /* Tüm projede bu iki fonksiyonu kullan, malloc/free'yi DOĞRUDAN ÇAĞIRMA */
 void* izlenen_malloc(size_t boyut);
-void   izlened_free(void* ptr, size_t boyut);
+void   izlenen_free(void* ptr, size_t boyut);
 
 void   izci_sifirla(void);
 void   bellek_raporu_yazdir(void);
