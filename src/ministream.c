@@ -33,3 +33,54 @@ Sarki* sarki_olustur(int id, const char* baslik, const char* sanatci, const char
 
     return s;
 }
+
+CalmaListesi* liste_olustur(int id, const char* isim) {
+
+    CalmaListesi* liste = (CalmaListesi*)izlenen_malloc(sizeof(CalmaListesi));
+    if (!liste) {
+        printf("Liste oluşturulamadı, bellek hatası\n");
+        return NULL;
+    }
+
+    liste->id = id;
+    strncpy(liste->isim, isim, sizeof(liste->isim) - 1);
+    liste->isim[sizeof(liste->isim) - 1] = '\0';
+    
+    liste->sarki_sayisi = 0;
+    liste->kapasite = 10; 
+
+   
+    liste->sarkilar = (Sarki**)izlenen_malloc(liste->kapasite * sizeof(Sarki*));
+    
+    if (!liste->sarkilar) {
+        printf("Listedeki şarkılar için yer oluşturulamadı, bellek hatası\n");
+
+        izlenen_free(liste, sizeof(CalmaListesi));
+        return NULL;
+    }
+
+    return liste;
+}
+
+void liste_temizle(CalmaListesi* liste) {
+    if (liste == NULL) return;
+
+  
+    for (int i = 0; i < liste->sarki_sayisi; i++) {
+        if (liste->sarkilar[i] != NULL) {
+            liste->sarkilar[i]->ref_sayisi--;
+            
+            if (liste->sarkilar[i]->ref_sayisi == 0) {
+                izlenen_free(liste->sarkilar[i], sizeof(Sarki));
+            }
+        }
+    }
+
+  
+    if (liste->sarkilar != NULL) {
+        izlenen_free(liste->sarkilar, liste->kapasite * sizeof(Sarki*));
+    }
+
+    
+    izlenen_free(liste, sizeof(CalmaListesi));
+}
