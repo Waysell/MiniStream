@@ -84,3 +84,47 @@ void liste_temizle(CalmaListesi* liste) {
     
     izlenen_free(liste, sizeof(CalmaListesi));
 }
+
+int liste_sarki_ekle(CalmaListesi* liste, Sarki* sarki) {
+    if (liste == NULL || sarki == NULL) return -1;
+
+    if (liste->sarki_sayisi >= liste->kapasite) {
+        liste->kapasite *= 2;
+       
+        liste->sarkilar = (Sarki**)realloc(liste->sarkilar, liste->kapasite * sizeof(Sarki*));
+        
+        if (liste->sarkilar == NULL) return -1; 
+    }
+
+
+    liste->sarkilar[liste->sarki_sayisi++] = sarki;
+    
+
+    sarki->ref_sayisi++;
+    
+    return 0;
+}
+
+void liste_sarki_cikar(CalmaListesi* liste, int idx) {
+  
+    if (liste == NULL || idx < 0 || idx >= liste->sarki_sayisi) return;
+
+   
+    liste->sarkilar[idx]->ref_sayisi--;
+
+    liste->sarkilar[idx] = liste->sarkilar[--liste->sarki_sayisi];
+}
+
+
+int sarki_sil(Sarki* sarki) {
+    if (sarki == NULL) return -1;
+
+    if (sarki->ref_sayisi > 0) {
+        printf("UYARI: '%s' hala %d listede kullaniliyor!\n", 
+               sarki->baslik, sarki->ref_sayisi);
+        return -1;
+    }
+
+    izlenen_free(sarki, sizeof(Sarki));
+    return 0;
+}

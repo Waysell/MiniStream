@@ -39,4 +39,8 @@ Sarki* sarki_olustur(int id, const char* baslik, const char* sanatci, const char
 CalmaListesi* liste_olustur(int id, const char* isim);
 void liste_temizle(CalmaListesi* liste);
 
+int liste_sarki_ekle(CalmaListesi* liste, Sarki* sarki);
+void liste_sarki_cikar(CalmaListesi* liste, int idx);
+int sarki_sil(Sarki* sarki);
+
 #endif
