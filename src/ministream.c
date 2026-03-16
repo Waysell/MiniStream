@@ -89,22 +89,26 @@ int liste_sarki_ekle(CalmaListesi* liste, Sarki* sarki) {
     if (liste == NULL || sarki == NULL) return -1;
 
     if (liste->sarki_sayisi >= liste->kapasite) {
-        liste->kapasite *= 2;
-       
-        liste->sarkilar = (Sarki**)realloc(liste->sarkilar, liste->kapasite * sizeof(Sarki*));
+        int yeni_kapasite = liste->kapasite * 2;
         
-        if (liste->sarkilar == NULL) return -1; 
+        Sarki** yeni_dizi = (Sarki**)izlenen_malloc(yeni_kapasite * sizeof(Sarki*));
+        if (yeni_dizi == NULL) return -1;
+        
+        for (int i = 0; i < liste->sarki_sayisi; i++) {
+            yeni_dizi[i] = liste->sarkilar[i];
+        }
+        
+        izlenen_free(liste->sarkilar, liste->kapasite * sizeof(Sarki*));
+        
+        liste->sarkilar = yeni_dizi;
+        liste->kapasite = yeni_kapasite;
     }
 
-
     liste->sarkilar[liste->sarki_sayisi++] = sarki;
-    
-
     sarki->ref_sayisi++;
     
     return 0;
 }
-
 void liste_sarki_cikar(CalmaListesi* liste, int idx) {
   
     if (liste == NULL || idx < 0 || idx >= liste->sarki_sayisi) return;
