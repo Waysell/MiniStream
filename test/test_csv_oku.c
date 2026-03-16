@@ -1,6 +1,6 @@
 #include <stdio.h>
-#include "ministream.h"
-#include "bellek_izci.h"
+#include "../src/ministream.h"
+#include "../src/bellek_izci.h"
 
 
 extern Sarki* csv_yukle(const char* dosya_yolu, int limit, int* toplam);
@@ -22,6 +22,14 @@ int main() {
     }
     
   
+    Sarki* curr = bas;
+    while (curr != NULL) {
+        Sarki* silinecek = curr;
+        curr = curr->sonraki;
+        
+        /* ministream.c içindeki sarki_sil fonksiyonunu kullanarak siliyoruz */
+        sarki_sil(silinecek); 
+    }
     bellek_raporu_yazdir();
  
        
