@@ -2,12 +2,12 @@
 CC     = gcc
 CFLAGS = -g -Wall -Wextra
 
-# Kaynak dosyalar
-SRC    = src/ministream.c src/bellek_izci.c src/hash_map.c src/
+# Kaynak dosyalar (src klasöründeki tüm gerekli .c dosyaları eklendi)
+SRC    = src/ministream.c src/bellek_izci.c src/hash_map.c src/linked_list.c src/csv_oku.c
 
 # --- Hedefler ---
 
-all: test_temel benchmark
+all: test_temel test_bellek benchmark deney
 
 test_temel: $(SRC) test/test_temel.c
 	$(CC) $(CFLAGS) $(SRC) test/test_temel.c -o test_temel
@@ -17,6 +17,9 @@ test_bellek: $(SRC) test/test_bellek.c
 
 benchmark: $(SRC) test/benchmark.c
 	$(CC) $(CFLAGS) $(SRC) test/benchmark.c -o benchmark
+
+deney: $(SRC) test/deney.c
+	$(CC) $(CFLAGS) $(SRC) test/deney.c -o deney
 
 # Opsiyonel: shared library (Python wrapper için)
 ministream.so: $(SRC)
@@ -29,7 +32,7 @@ test: test_temel test_bellek
 	./test_bellek
 
 valgrind: test_temel
-	valgrind --leak-check=full --show-leak-kinds=all ./test_temel
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./test_temel
 
 clean:
-	rm -f test_temel test_bellek benchmark ministream.so
+	rm -f test_temel test_bellek benchmark deney ministream.so
