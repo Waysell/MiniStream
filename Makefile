@@ -7,7 +7,7 @@ SRC    = src/ministream.c src/bellek_izci.c src/hash_map.c src/linked_list.c src
 
 # --- Hedefler ---
 
-all: test_temel test_bellek benchmark deney
+all: test_temel test_bellek benchmark kopya_VS_pointer
 
 test_temel: $(SRC) test/test_temel.c
 	$(CC) $(CFLAGS) $(SRC) test/test_temel.c -o test_temel
@@ -18,8 +18,8 @@ test_bellek: $(SRC) test/test_bellek.c
 benchmark: $(SRC) test/benchmark.c
 	$(CC) $(CFLAGS) $(SRC) test/benchmark.c -o benchmark
 
-deney: $(SRC) test/deney.c
-	$(CC) $(CFLAGS) $(SRC) test/deney.c -o deney
+kopya_VS_pointer: $(SRC) test/kopya_VS_pointer.c
+	$(CC) $(CFLAGS) $(SRC) test/kopya_VS_pointer.c -o kopya_VS_pointer
 
 # Opsiyonel: shared library (Python wrapper için)
 ministream.so: $(SRC)
@@ -35,4 +35,4 @@ valgrind: test_temel
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./test_temel
 
 clean:
-	rm -f test_temel test_bellek benchmark deney ministream.so
+	rm -f test_temel test_bellek benchmark kopya_VS_pointer ministream.so
