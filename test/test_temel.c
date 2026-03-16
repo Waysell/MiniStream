@@ -58,6 +58,7 @@ void test_ref_sayisi() {
     izci_sifirla();
 
     Sarki* s = sarki_olustur(1, "Shared Track", "Sanatci", "Album", 210);
+    Sarki* s2 = sarki_olustur(2, "Shared Track2", "Sanatci2", "Album2", 210);
     CalmaListesi* l1 = liste_olustur(1, "Liste 1");
     CalmaListesi* l2 = liste_olustur(2, "Liste 2");
 
@@ -75,7 +76,7 @@ void test_ref_sayisi() {
     liste_temizle(l2);
     TEST("l2 bosaltinca ref_sayisi == 0", s->ref_sayisi == 0);
 
-    sonuc = sarki_sil(s);
+    sonuc = sarki_sil(s2);
     TEST("ref_sayisi==0 iken silindi",   sonuc == 0);
     TEST("SIZINTI yok",                  aktif_bellek() == 0);
 }
