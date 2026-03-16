@@ -78,6 +78,8 @@ void test_ref_sayisi() {
 
     sonuc = sarki_sil(s2);
     TEST("ref_sayisi==0 iken silindi",   sonuc == 0);
+
+    liste_temizle(l1);
     TEST("SIZINTI yok",                  aktif_bellek() == 0);
 }
 
