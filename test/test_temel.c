@@ -58,7 +58,6 @@ void test_ref_sayisi() {
     izci_sifirla();
 
     Sarki* s = sarki_olustur(1, "Shared Track", "Sanatci", "Album", 210);
-    Sarki* s2 = sarki_olustur(2, "Shared Track2", "Sanatci2", "Album2", 210);
     CalmaListesi* l1 = liste_olustur(1, "Liste 1");
     CalmaListesi* l2 = liste_olustur(2, "Liste 2");
 
@@ -69,17 +68,27 @@ void test_ref_sayisi() {
     liste_sarki_cikar(l1, 0);
     TEST("1 cikarinca ref_sayisi == 1",  s->ref_sayisi == 1);
 
-    /* ref_sayisi > 0 iken silme reddedilmeli */
     int sonuc = sarki_sil(s);
     TEST("ref_sayisi>0 iken silinemez",  sonuc == -1);
 
+    int free_sayisi_once = izci_free_sayisi();
     liste_temizle(l2);
-    TEST("l2 bosaltinca ref_sayisi == 0", s->ref_sayisi == 0);
+    
+    /* l2 temizlendiğinde beklentimiz: 
+       1. liste struct'ı free edilir
+       2. sarkilar dizisi free edilir
+       3. s şarkısı (ref 0 olduğu için) free edilir
+       Toplam 3 yeni free işlemi olmalı! İşte gerçek test budur. */
+    TEST("l2 bosaltinca ref_sayisi == 0 (Otomatik Silindi)", izci_free_sayisi() == free_sayisi_once + 3);
 
-    sonuc = sarki_sil(s2);
+    /* sarki_sil fonksiyonunu dürüstçe test etmek için taze bir şarkı kullanalım: */
+    Sarki* test_sarki = sarki_olustur(99, "Test Sarki", "X", "Y", 100);
+    sonuc = sarki_sil(test_sarki);
     TEST("ref_sayisi==0 iken silindi",   sonuc == 0);
 
+    /* Unutulan boş l1 listesini temizle */
     liste_temizle(l1);
+
     TEST("SIZINTI yok",                  aktif_bellek() == 0);
 }
 
